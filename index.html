@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockPro — Gestion de Stock ERP</title>
+<link rel="stylesheet" href="gestion.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">StockPro</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle">◀</button>
+  </div>
+
+  <div class="sidebar-nav">
+
+    <div class="nav-group">
+      <span class="nav-label">APERÇU</span>
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">▣</span><span class="nav-text">Dashboard</span>
+        <span class="nav-badge badge-blue" id="badge-dashboard"></span>
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-label">CATALOGUE</span>
+      <a href="#" class="nav-item" data-section="products">
+        <span class="nav-icon">◈</span><span class="nav-text">Produits</span>
+        <span class="nav-badge badge-green" id="badge-products">247</span>
+      </a>
+      <a href="#" class="nav-item" data-section="categories">
+        <span class="nav-icon">⊞</span><span class="nav-text">Catégories</span>
+      </a>
+      <a href="#" class="nav-item" data-section="brands">
+        <span class="nav-icon">◉</span><span class="nav-text">Marques</span>
+      </a>
+      <a href="#" class="nav-item" data-section="variants">
+        <span class="nav-icon">⊡</span><span class="nav-text">Variantes</span>
+      </a>
+      <a href="#" class="nav-item" data-section="bundles">
+        <span class="nav-icon">⊟</span><span class="nav-text">Bundles / Packs</span>
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-label">STOCK</span>
+      <a href="#" class="nav-item" data-section="inventory">
+        <span class="nav-icon">▦</span><span class="nav-text">État du Stock</span>
+        <span class="nav-badge badge-red" id="badge-inventory">12</span>
+      </a>
+      <a href="#" class="nav-item" data-section="movements">
+        <span class="nav-icon">⇄</span><span class="nav-text">Mouvements</span>
+      </a>
+      <a href="#" class="nav-item" data-section="adjustments">
+        <span class="nav-icon">◎</span><span class="nav-text">Ajustements</span>
+      </a>
+      <a href="#" class="nav-item" data-section="warehouses">
+        <span class="nav-icon">⬡</span><span class="nav-text">Entrepôts</span>
+      </a>
+      <a href="#" class="nav-item" data-section="packaging">
+        <span class="nav-icon">□</span><span class="nav-text">Emballage</span>
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-label">COMMANDES</span>
+      <a href="#" class="nav-item" data-section="orders">
+        <span class="nav-icon">◫</span><span class="nav-text">Commandes</span>
+        <span class="nav-badge badge-orange" id="badge-orders">8</span>
+      </a>
+      <a href="#" class="nav-item" data-section="returns">
+        <span class="nav-icon">↩</span><span class="nav-text">Retours</span>
+        <span class="nav-badge badge-red" id="badge-returns">3</span>
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-label">ACHATS</span>
+      <a href="#" class="nav-item" data-section="suppliers">
+        <span class="nav-icon">◑</span><span class="nav-text">Fournisseurs</span>
+      </a>
+      <a href="#" class="nav-item" data-section="purchase-orders">
+        <span class="nav-icon">◐</span><span class="nav-text">Bons de Commande</span>
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-label">LIVRAISON</span>
+      <a href="#" class="nav-item" data-section="shipping">
+        <span class="nav-icon">▷</span><span class="nav-text">Expéditions</span>
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-label">ANALYSE</span>
+      <a href="#" class="nav-item" data-section="reports">
+        <span class="nav-icon">◫</span><span class="nav-text">Rapports</span>
+      </a>
+      <a href="#" class="nav-item" data-section="analytics">
+        <span class="nav-icon">▨</span><span class="nav-text">Analytiques</span>
+      </a>
+    </div>
+
+    <div class="nav-group">
+      <span class="nav-label">ADMIN</span>
+      <a href="#" class="nav-item" data-section="users">
+        <span class="nav-icon">◯</span><span class="nav-text">Utilisateurs</span>
+      </a>
+      <a href="#" class="nav-item" data-section="audit">
+        <span class="nav-icon">≡</span><span class="nav-text">Audit Logs</span>
+      </a>
+      <a href="#" class="nav-item" data-section="settings">
+        <span class="nav-icon">◎</span><span class="nav-text">Paramètres</span>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar">A</div>
+      <div class="user-details">
+        <span class="user-name">Admin Boutique</span>
+        <span class="user-role">Super Admin</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content" id="mainContent">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="btn-icon" id="mobileSidebarToggle">☰</button>
+      <nav class="breadcrumb" id="breadcrumb">
+        <span>Dashboard</span>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input type="text" placeholder="Rechercher produit, SKU, commande..." id="globalSearch">
+      </div>
+      <button class="btn-icon notification-btn" id="notifBtn">
+        🔔<span class="notif-dot"></span>
+      </button>
+      <div class="shop-selector">
+        <span>Boutique A</span>
+        <span>▾</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Alerts Banner -->
+  <div class="alerts-banner" id="alertsBanner">
+    <div class="alert-item alert-critical">
+      <span>🔴</span> <strong>3 produits</strong> en rupture de stock — <a href="#" data-section="inventory">Voir</a>
+    </div>
+    <div class="alert-item alert-warning">
+      <span>🟡</span> <strong>12 produits</strong> en stock faible — <a href="#" data-section="inventory">Voir</a>
+    </div>
+    <div class="alert-item alert-info">
+      <span>🔵</span> <strong>5 bons de commande</strong> fournisseur en attente — <a href="#" data-section="purchase-orders">Voir</a>
+    </div>
+    <button class="alerts-close" id="alertsClose">✕</button>
+  </div>
+
+  <!-- Notification Panel -->
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-header"><strong>Alertes & Notifications</strong><button id="closeNotif">✕</button></div>
+    <div class="notif-list">
+      <div class="notif-item notif-critical"><span>🔴</span><div><strong>Rupture stock</strong><p>Produit "Robe Été S" — 0 unités</p><small>Il y a 5 min</small></div></div>
+      <div class="notif-item notif-warning"><span>🟡</span><div><strong>Stock faible</strong><p>Jean Slim M — 2 unités restantes</p><small>Il y a 20 min</small></div></div>
+      <div class="notif-item notif-info"><span>📦</span><div><strong>Réception stock</strong><p>BC-2024-087 réceptionné — 50 unités</p><small>Il y a 1h</small></div></div>
+      <div class="notif-item notif-success"><span>✅</span><div><strong>Commande livrée</strong><p>CMD-1042 — Alger Centre</p><small>Il y a 2h</small></div></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ SECTIONS ═══════════════════════════ -->
+
+  <!-- DASHBOARD -->
+  <section class="section active" id="section-dashboard">
+    <div class="section-header">
+      <h1>Dashboard — Vue d'ensemble</h1>
+      <div class="header-actions">
+        <select class="select-sm"><option>Aujourd'hui</option><option>7 jours</option><option>30 jours</option><option>Ce mois</option></select>
+        <button class="btn btn-primary">⬇ Exporter</button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-icon">◈</div>
+        <div class="kpi-data">
+          <span class="kpi-value" data-target="247">0</span>
+          <span class="kpi-label">Total Produits</span>
+        </div>
+        <div class="kpi-trend trend-up">+12 ce mois</div>
+      </div>
+      <div class="kpi-card kpi-green">
+        <div class="kpi-icon">▦</div>
+        <div class="kpi-data">
+          <span class="kpi-value" data-target="4850000" data-suffix=" DA">0</span>
+          <span class="kpi-label">Valeur Stock Total</span>
+        </div>
+        <div class="kpi-trend trend-up">+8.3%</div>
+      </div>
+      <div class="kpi-card kpi-orange">
+        <div class="kpi-icon">◫</div>
+        <div class="kpi-data">
+          <span class="kpi-value" data-target="34">0</span>
+          <span class="kpi-label">Commandes En Cours</span>
+        </div>
+        <div class="kpi-trend trend-neutral">=</div>
+      </div>
+      <div class="kpi-card kpi-red">
+        <div class="kpi-icon">⚠</div>
+        <div class="kpi-data">
+          <span class="kpi-value" data-target="3">0</span>
+          <span class="kpi-label">Ruptures de Stock</span>
+        </div>
+        <div class="kpi-trend trend-down">Urgent!</div>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-icon">⬡</div>
+        <div class="kpi-data">
+          <span class="kpi-value" data-target="12">0</span>
+          <span class="kpi-label">Stock Faible</span>
+        </div>
+        <div class="kpi-trend trend-down">-2 vs hier</div>
+      </div>
+      <div class="kpi-card kpi-teal">
+        <div class="kpi-icon">↩</div>
+        <div class="kpi-data">
+          <span class="kpi-value" data-target="7.2" data-suffix="%">0</span>
+          <span class="kpi-label">Taux de Retour</span>
+        </div>
+        <div class="kpi-trend trend-up">+1.1%</div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+      <div class="chart-card chart-large">
+        <div class="chart-header">
+          <h3>Mouvements de Stock — 7 derniers jours</h3>
+          <div class="chart-legend">
+            <span class="legend-dot dot-blue"></span>Entrées
+            <span class="legend-dot dot-red"></span>Sorties
+            <span class="legend-dot dot-orange"></span>Retours
+          </div>
+        </div>
+        <div class="chart-area" id="movementsChart">
+          <svg viewBox="0 0 600 200" class="svg-chart">
+            <!-- Grid lines -->
+            <line x1="0" y1="50" x2="600" y2="50" stroke="var(--grid)" stroke-width="1"/>
+            <line x1="0" y1="100" x2="600" y2="100" stroke="var(--grid)" stroke-width="1"/>
+            <line x1="0" y1="150" x2="600" y2="150" stroke="var(--grid)" stroke-width="1"/>
+            <!-- Entrées line (blue) -->
+            <polyline points="0,80 100,60 200,90 300,40 400,70 500,30 600,55" fill="none" stroke="var(--accent-blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Area fill -->
+            <polygon points="0,80 100,60 200,90 300,40 400,70 500,30 600,55 600,200 0,200" fill="url(#blueGrad)" opacity="0.15"/>
+            <!-- Sorties line (red) -->
+            <polyline points="0,120 100,100 200,130 300,90 400,110 500,80 600,100" fill="none" stroke="var(--accent-red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Retours dots (orange) -->
+            <circle cx="100" cy="160" r="4" fill="var(--accent-orange)"/>
+            <circle cx="250" cy="150" r="4" fill="var(--accent-orange)"/>
+            <circle cx="400" cy="155" r="4" fill="var(--accent-orange)"/>
+            <circle cx="550" cy="148" r="4" fill="var(--accent-orange)"/>
+            <defs>
+              <linearGradient id="blueGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent-blue)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+            <!-- X labels -->
+            <text x="0" y="195" class="chart-label">Lun</text>
+            <text x="92" y="195" class="chart-label">Mar</text>
+            <text x="190" y="195" class="chart-label">Mer</text>
+            <text x="288" y="195" class="chart-label">Jeu</text>
+            <text x="390" y="195" class="chart-label">Ven</text>
+            <text x="488" y="195" class="chart-label">Sam</text>
+            <text x="585" y="195" class="chart-label">Dim</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="chart-card chart-small">
+        <div class="chart-header"><h3>Répartition Stock</h3></div>
+        <div class="donut-wrapper">
+          <svg viewBox="0 0 200 200" class="donut-chart">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--accent-blue)" stroke-width="28" stroke-dasharray="263 176" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--accent-orange)" stroke-width="28" stroke-dasharray="110 329" stroke-dashoffset="-263" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--accent-red)" stroke-width="28" stroke-dasharray="44 396" stroke-dashoffset="-373" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--accent-green)" stroke-width="28" stroke-dasharray="22 417" stroke-dashoffset="-417" transform="rotate(-90 100 100)"/>
+            <text x="100" y="96" text-anchor="middle" class="donut-center-value">1 284</text>
+            <text x="100" y="114" text-anchor="middle" class="donut-center-label">unités</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="donut-item"><span class="dot dot-blue"></span>Disponible <strong>60%</strong></div>
+            <div class="donut-item"><span class="dot dot-orange"></span>Réservé <strong>25%</strong></div>
+            <div class="donut-item"><span class="dot dot-red"></span>En livraison <strong>10%</strong></div>
+            <div class="donut-item"><span class="dot dot-green"></span>Retourné <strong>5%</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="dashboard-bottom">
+      <!-- Top Products -->
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>🏆 Top 5 Produits Vendus</h3>
+          <a href="#" class="link-sm" data-section="reports">Voir rapport</a>
+        </div>
+        <table class="mini-table">
+          <thead><tr><th>Produit</th><th>SKU</th><th>Vendu</th><th>Stock</th><th>Tendance</th></tr></thead>
+          <tbody>
+            <tr><td><span class="product-dot" style="background:var(--accent-blue)"></span>Robe Bohème L</td><td class="mono">SKU-0042</td><td>142</td><td><span class="stock-badge stock-ok">38</span></td><td class="trend-up">↑ 23%</td></tr>
+            <tr><td><span class="product-dot" style="background:var(--accent-green)"></span>Jean Slim M</td><td class="mono">SKU-0018</td><td>128</td><td><span class="stock-badge stock-low">2</span></td><td class="trend-up">↑ 15%</td></tr>
+            <tr><td><span class="product-dot" style="background:var(--accent-orange)"></span>T-shirt Basique XL</td><td class="mono">SKU-0091</td><td>115</td><td><span class="stock-badge stock-ok">56</span></td><td class="trend-down">↓ 5%</td></tr>
+            <tr><td><span class="product-dot" style="background:var(--accent-purple)"></span>Veste Zara XS</td><td class="mono">SKU-0033</td><td>98</td><td><span class="stock-badge stock-out">0</span></td><td class="trend-up">↑ 41%</td></tr>
+            <tr><td><span class="product-dot" style="background:var(--accent-red)"></span>Sneakers 42</td><td class="mono">SKU-0067</td><td>87</td><td><span class="stock-badge stock-ok">22</span></td><td class="trend-neutral">→ 0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Recent Movements -->
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>⇄ Derniers Mouvements</h3>
+          <a href="#" class="link-sm" data-section="movements">Tout voir</a>
+        </div>
+        <table class="mini-table">
+          <thead><tr><th>Produit</th><th>Type</th><th>Qté</th><th>Heure</th></tr></thead>
+          <tbody>
+            <tr><td>Robe Bohème L</td><td><span class="badge-type type-sale">Vente</span></td><td>-3</td><td class="mono text-muted">14:32</td></tr>
+            <tr><td>Jean Slim M</td><td><span class="badge-type type-return">Retour</span></td><td>+1</td><td class="mono text-muted">13:58</td></tr>
+            <tr><td>T-shirt XL</td><td><span class="badge-type type-purchase">Achat</span></td><td>+50</td><td class="mono text-muted">11:20</td></tr>
+            <tr><td>Veste Zara XS</td><td><span class="badge-type type-adjust">Ajust.</span></td><td>-2</td><td class="mono text-muted">10:05</td></tr>
+            <tr><td>Sneakers 42</td><td><span class="badge-type type-transfer">Transfert</span></td><td>+10</td><td class="mono text-muted">09:40</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Delivery Performance -->
+      <div class="table-card">
+        <div class="table-card-header">
+          <h3>🚚 Performance Livraison</h3>
+          <a href="#" class="link-sm" data-section="shipping">Détails</a>
+        </div>
+        <div class="delivery-list">
+          <div class="delivery-item">
+            <span class="delivery-name">Yalidine</span>
+            <div class="delivery-bar-wrap">
+              <div class="delivery-bar" style="width:84%; background:var(--accent-green)"></div>
+            </div>
+            <span class="delivery-pct">84%</span>
+          </div>
+          <div class="delivery-item">
+            <span class="delivery-name">ZR Express</span>
+            <div class="delivery-bar-wrap">
+              <div class="delivery-bar" style="width:71%; background:var(--accent-blue)"></div>
+            </div>
+            <span class="delivery-pct">71%</span>
+          </div>
+          <div class="delivery-item">
+            <span class="delivery-name">Maystro</span>
+            <div class="delivery-bar-wrap">
+              <div class="delivery-bar" style="width:65%; background:var(--accent-orange)"></div>
+            </div>
+            <span class="delivery-pct">65%</span>
+          </div>
+          <div class="delivery-item">
+            <span class="delivery-name">Ecotrack</span>
+            <div class="delivery-bar-wrap">
+              <div class="delivery-bar" style="width:58%; background:var(--accent-red)"></div>
+            </div>
+            <span class="delivery-pct">58%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABC Analysis Widget -->
+    <div class="abc-section">
+      <div class="abc-header"><h3>📊 Analyse ABC — Rotation du Stock</h3></div>
+      <div class="abc-grid">
+        <div class="abc-card abc-a">
+          <div class="abc-letter">A</div>
+          <div class="abc-info">
+            <span class="abc-count">48 produits</span>
+            <span class="abc-pct">80% du CA</span>
+            <span class="abc-desc">Haute priorité — stock critique</span>
+          </div>
+          <div class="abc-bar" style="height:80%"></div>
+        </div>
+        <div class="abc-card abc-b">
+          <div class="abc-letter">B</div>
+          <div class="abc-info">
+            <span class="abc-count">89 produits</span>
+            <span class="abc-pct">15% du CA</span>
+            <span class="abc-desc">Priorité moyenne</span>
+          </div>
+          <div class="abc-bar" style="height:50%"></div>
+        </div>
+        <div class="abc-card abc-c">
+          <div class="abc-letter">C</div>
+          <div class="abc-info">
+            <span class="abc-count">110 produits</span>
+            <span class="abc-pct">5% du CA</span>
+            <span class="abc-desc">Faible rotation — dead stock</span>
+          </div>
+          <div class="abc-bar" style="height:20%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="section-products">
+    <div class="section-header">
+      <h1>Gestion des Produits</h1>
+      <div class="header-actions">
+        <button class="btn btn-secondary">⬆ Importer CSV</button>
+        <button class="btn btn-secondary">⬇ Exporter</button>
+        <button class="btn btn-primary" id="openAddProduct">+ Ajouter Produit</button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <div class="filter-tabs">
+        <button class="filter-tab active">Tous (247)</button>
+        <button class="filter-tab">Actifs (230)</button>
+        <button class="filter-tab">Stock Faible (12)</button>
+        <button class="filter-tab">Rupture (3)</button>
+        <button class="filter-tab">Dead Stock (18)</button>
+      </div>
+      <div class="filter-controls">
+        <select class="select-sm"><option>Toutes catégories</option><option>Vêtements Femme</option><option>Vêtements Homme</option><option>Chaussures</option><option>Accessoires</option></select>
+        <select class="select-sm"><option>Toutes marques</option><option>Zara</option><option>H&M</option><option>Nike</option></select>
+        <select class="select-sm"><option>Trier par: SKU</option><option>Nom A→Z</option><option>Stock ↓</option><option>Ventes ↓</option></select>
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="table">☰</button>
+          <button class="view-btn" data-view="grid">⊞</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Table -->
+    <div class="data-table-wrap">
+      <table class="data-table" id="productsTable">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="selectAll"></th>
+            <th>Produit</th>
+            <th>SKU</th>
+            <th>Catégorie</th>
+            <th>Marque</th>
+            <th>Variantes</th>
+            <th>Stock Dispo</th>
+            <th>Réservé</th>
+            <th>Prix Achat</th>
+            <th>Prix Vente</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productsBody">
+          <!-- populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <span class="pag-info">Affichage 1–20 sur 247</span>
+      <div class="pag-btns">
+        <button class="pag-btn" disabled>◀</button>
+        <button class="pag-btn active">1</button>
+        <button class="pag-btn">2</button>
+        <button class="pag-btn">3</button>
+        <span>...</span>
+        <button class="pag-btn">13</button>
+        <button class="pag-btn">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVENTORY -->
+  <section class="section" id="section-inventory">
+    <div class="section-header">
+      <h1>État du Stock</h1>
+      <div class="header-actions">
+        <button class="btn btn-secondary">⬇ Rapport Stock</button>
+        <button class="btn btn-primary" id="openAdjustment">+ Ajustement</button>
+      </div>
+    </div>
+
+    <!-- Stock Summary Cards -->
+    <div class="stock-summary">
+      <div class="stock-card">
+        <div class="stock-card-icon" style="color:var(--accent-green)">✓</div>
+        <div class="stock-card-body">
+          <span class="stock-card-value">832</span>
+          <span class="stock-card-label">Disponible</span>
+        </div>
+      </div>
+      <div class="stock-card">
+        <div class="stock-card-icon" style="color:var(--accent-orange)">⊡</div>
+        <div class="stock-card-body">
+          <span class="stock-card-value">213</span>
+          <span class="stock-card-label">Réservé</span>
+        </div>
+      </div>
+      <div class="stock-card">
+        <div class="stock-card-icon" style="color:var(--accent-blue)">▷</div>
+        <div class="stock-card-body">
+          <span class="stock-card-value">148</span>
+          <span class="stock-card-label">En Livraison</span>
+        </div>
+      </div>
+      <div class="stock-card">
+        <div class="stock-card-icon" style="color:var(--accent-purple)">↩</div>
+        <div class="stock-card-body">
+          <span class="stock-card-value">67</span>
+          <span class="stock-card-label">Retourné</span>
+        </div>
+      </div>
+      <div class="stock-card">
+        <div class="stock-card-icon" style="color:var(--accent-red)">✕</div>
+        <div class="stock-card-body">
+          <span class="stock-card-value">24</span>
+          <span class="stock-card-label">Endommagé</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inventory Table -->
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Produit / SKU</th>
+            <th>Entrepôt</th>
+            <th>Emplacement</th>
+            <th>Disponible</th>
+            <th>Réservé</th>
+            <th>Livraison</th>
+            <th>Retourné</th>
+            <th>Endommagé</th>
+            <th>Total</th>
+            <th>Valeur</th>
+            <th>Alerte</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryBody">
+          <!-- populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MOVEMENTS -->
+  <section class="section" id="section-movements">
+    <div class="section-header">
+      <h1>Mouvements de Stock</h1>
+      <div class="header-actions">
+        <select class="select-sm"><option>Tous types</option><option>Achat</option><option>Vente</option><option>Retour</option><option>Ajustement</option><option>Transfert</option></select>
+        <input type="date" class="input-sm" value="2024-01-15">
+        <input type="date" class="input-sm" value="2024-01-22">
+        <button class="btn btn-secondary">Filtrer</button>
+        <button class="btn btn-primary">+ Mouvement Manuel</button>
+      </div>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Ref.</th>
+            <th>Date / Heure</th>
+            <th>Produit</th>
+            <th>SKU</th>
+            <th>Type</th>
+            <th>Qté Avant</th>
+            <th>Mouvement</th>
+            <th>Qté Après</th>
+            <th>Entrepôt</th>
+            <th>Référence</th>
+            <th>Opérateur</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody id="movementsBody">
+          <!-- populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ORDERS -->
+  <section class="section" id="section-orders">
+    <div class="section-header">
+      <h1>Gestion des Commandes</h1>
+      <div class="header-actions">
+        <button class="btn btn-secondary">⬇ Exporter</button>
+        <button class="btn btn-primary">+ Nouvelle Commande</button>
+      </div>
+    </div>
+
+    <!-- Order Pipeline -->
+    <div class="order-pipeline">
+      <div class="pipeline-stage stage-pending">
+        <div class="stage-header">
+          <span class="stage-dot"></span>
+          <span class="stage-name">En attente</span>
+          <span class="stage-count">14</span>
+        </div>
+        <div class="pipeline-cards" id="pipe-pending">
+          <div class="order-card">
+            <div class="order-card-top"><span class="order-id">CMD-1058</span><span class="order-time">14:32</span></div>
+            <div class="order-customer">Fatima B. — Alger</div>
+            <div class="order-product">Robe Bohème L × 2</div>
+            <div class="order-footer"><span class="order-amount">4 800 DA</span><span class="order-carrier">Yalidine</span></div>
+          </div>
+          <div class="order-card">
+            <div class="order-card-top"><span class="order-id">CMD-1059</span><span class="order-time">14:50</span></div>
+            <div class="order-customer">Karim M. — Oran</div>
+            <div class="order-product">Jean Slim M × 1</div>
+            <div class="order-footer"><span class="order-amount">3 200 DA</span><span class="order-carrier">ZR Express</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pipeline-stage stage-confirmed">
+        <div class="stage-header">
+          <span class="stage-dot"></span>
+          <span class="stage-name">Confirmée</span>
+          <span class="stage-count">8</span>
+        </div>
+        <div class="pipeline-cards" id="pipe-confirmed">
+          <div class="order-card">
+            <div class="order-card-top"><span class="order-id">CMD-1051</span><span class="order-time">11:20</span></div>
+            <div class="order-customer">Amira K. — Constantine</div>
+            <div class="order-product">T-shirt XL × 3</div>
+            <div class="order-footer"><span class="order-amount">5 400 DA</span><span class="order-carrier">Maystro</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pipeline-stage stage-shipped">
+        <div class="stage-header">
+          <span class="stage-dot"></span>
+          <span class="stage-name">Expédiée</span>
+          <span class="stage-count">7</span>
+        </div>
+        <div class="pipeline-cards">
+          <div class="order-card">
+            <div class="order-card-top"><span class="order-id">CMD-1045</span><span class="order-time">09:00</span></div>
+            <div class="order-customer">Nour S. — Annaba</div>
+            <div class="order-product">Veste Zara XS × 1</div>
+            <div class="order-footer"><span class="order-amount">7 900 DA</span><span class="order-carrier">Ecotrack</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pipeline-stage stage-delivered">
+        <div class="stage-header">
+          <span class="stage-dot"></span>
+          <span class="stage-name">Livrée</span>
+          <span class="stage-count">5</span>
+        </div>
+        <div class="pipeline-cards">
+          <div class="order-card delivered">
+            <div class="order-card-top"><span class="order-id">CMD-1042</span><span class="order-time">Hier</span></div>
+            <div class="order-customer">Sonia L. — Alger</div>
+            <div class="order-product">Sneakers 42 × 1</div>
+            <div class="order-footer"><span class="order-amount">8 500 DA</span><span class="order-carrier">Yalidine ✓</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pipeline-stage stage-returned">
+        <div class="stage-header">
+          <span class="stage-dot"></span>
+          <span class="stage-name">Retournée</span>
+          <span class="stage-count">3</span>
+        </div>
+        <div class="pipeline-cards">
+          <div class="order-card returned">
+            <div class="order-card-top"><span class="order-id">CMD-1038</span><span class="order-time">Hier</span></div>
+            <div class="order-customer">Hamid B. — Blida</div>
+            <div class="order-product">Jean Slim L × 1</div>
+            <div class="order-footer"><span class="order-amount">3 200 DA</span><span class="order-carrier badge-return-reason">Mauvaise taille</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders Table (full list) -->
+    <div class="section-subtitle">Liste complète des commandes</div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Commande</th>
+            <th>Client</th>
+            <th>Wilaya</th>
+            <th>Produit(s)</th>
+            <th>Montant</th>
+            <th>Transporteur</th>
+            <th>Statut Stock</th>
+            <th>Statut Cmd</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody">
+          <!-- populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- RETURNS -->
+  <section class="section" id="section-returns">
+    <div class="section-header">
+      <h1>Gestion des Retours</h1>
+      <div class="header-actions">
+        <button class="btn btn-primary">+ Nouveau Retour</button>
+      </div>
+    </div>
+
+    <div class="returns-stats">
+      <div class="return-stat"><span class="rs-value">7.2%</span><span class="rs-label">Taux de retour global</span></div>
+      <div class="return-stat"><span class="rs-value">34%</span><span class="rs-label">Refus client</span></div>
+      <div class="return-stat"><span class="rs-value">28%</span><span class="rs-label">Mauvaise taille</span></div>
+      <div class="return-stat"><span class="rs-value">22%</span><span class="rs-label">Produit défectueux</span></div>
+      <div class="return-stat"><span class="rs-value">16%</span><span class="rs-label">Retard livraison</span></div>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Ref. Retour</th>
+            <th>Commande</th>
+            <th>Produit</th>
+            <th>Motif</th>
+            <th>Qté</th>
+            <th>État Produit</th>
+            <th>Action Stock</th>
+            <th>Transporteur</th>
+            <th>Date</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody id="returnsBody">
+          <!-- populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PURCHASE ORDERS -->
+  <section class="section" id="section-purchase-orders">
+    <div class="section-header">
+      <h1>Bons de Commande Fournisseurs</h1>
+      <div class="header-actions">
+        <button class="btn btn-primary">+ Nouveau BC</button>
+      </div>
+    </div>
+
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Ref. BC</th>
+            <th>Fournisseur</th>
+            <th>Produits</th>
+            <th>Qté Total</th>
+            <th>Montant</th>
+            <th>Lead Time</th>
+            <th>Date Création</th>
+            <th>Date Livraison Prévue</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="purchaseBody">
+          <!-- populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SHIPPING -->
+  <section class="section" id="section-shipping">
+    <div class="section-header">
+      <h1>Sociétés de Livraison — Performance</h1>
+    </div>
+
+    <div class="shipping-cards">
+      <div class="ship-card">
+        <div class="ship-logo yalidine">Y</div>
+        <div class="ship-info">
+          <h3>Yalidine</h3>
+          <div class="ship-stats">
+            <div class="ship-stat"><span class="ss-val text-green">84%</span><span class="ss-lbl">Succès</span></div>
+            <div class="ship-stat"><span class="ss-val">3.2j</span><span class="ss-lbl">Délai moy.</span></div>
+            <div class="ship-stat"><span class="ss-val text-orange">9%</span><span class="ss-lbl">Retour</span></div>
+            <div class="ship-stat"><span class="ss-val">248</span><span class="ss-lbl">Envois/mois</span></div>
+          </div>
+          <div class="ship-wilayas">58 wilayas couvertes</div>
+        </div>
+        <div class="ship-rate-bar"><div class="ship-rate-fill" style="width:84%"></div></div>
+      </div>
+      <div class="ship-card">
+        <div class="ship-logo zr">ZR</div>
+        <div class="ship-info">
+          <h3>ZR Express</h3>
+          <div class="ship-stats">
+            <div class="ship-stat"><span class="ss-val text-blue">71%</span><span class="ss-lbl">Succès</span></div>
+            <div class="ship-stat"><span class="ss-val">4.1j</span><span class="ss-lbl">Délai moy.</span></div>
+            <div class="ship-stat"><span class="ss-val text-orange">15%</span><span class="ss-lbl">Retour</span></div>
+            <div class="ship-stat"><span class="ss-val">156</span><span class="ss-lbl">Envois/mois</span></div>
+          </div>
+          <div class="ship-wilayas">48 wilayas couvertes</div>
+        </div>
+        <div class="ship-rate-bar"><div class="ship-rate-fill" style="width:71%; background:var(--accent-blue)"></div></div>
+      </div>
+      <div class="ship-card">
+        <div class="ship-logo maystro">M</div>
+        <div class="ship-info">
+          <h3>Maystro</h3>
+          <div class="ship-stats">
+            <div class="ship-stat"><span class="ss-val text-orange">65%</span><span class="ss-lbl">Succès</span></div>
+            <div class="ship-stat"><span class="ss-val">5.0j</span><span class="ss-lbl">Délai moy.</span></div>
+            <div class="ship-stat"><span class="ss-val text-red">21%</span><span class="ss-lbl">Retour</span></div>
+            <div class="ship-stat"><span class="ss-val">98</span><span class="ss-lbl">Envois/mois</span></div>
+          </div>
+          <div class="ship-wilayas">58 wilayas couvertes</div>
+        </div>
+        <div class="ship-rate-bar"><div class="ship-rate-fill" style="width:65%; background:var(--accent-orange)"></div></div>
+      </div>
+    </div>
+
+    <!-- Wilaya Map Table -->
+    <div class="table-card" style="margin-top:2rem">
+      <div class="table-card-header"><h3>🗺️ Tarifs & Couverture par Wilaya</h3></div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Wilaya</th><th>Code</th><th>Yalidine</th><th>ZR Express</th><th>Maystro</th><th>Taux Retour</th><th>Commandes (mois)</th></tr></thead>
+          <tbody id="wilayaBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="section" id="section-reports">
+    <div class="section-header">
+      <h1>Rapports & Analyses</h1>
+      <div class="header-actions">
+        <select class="select-sm"><option>Ce mois</option><option>30 jours</option><option>90 jours</option><option>Année</option></select>
+        <button class="btn btn-secondary">⬇ PDF</button>
+        <button class="btn btn-secondary">⬇ Excel</button>
+      </div>
+    </div>
+
+    <div class="reports-grid">
+      <div class="report-card" data-report="stock-value">
+        <div class="report-icon">💰</div>
+        <h3>Valorisation du Stock</h3>
+        <p>FIFO / LIFO / CUMP — Valeur actuelle et évolution</p>
+        <button class="btn btn-sm btn-outline">Générer</button>
+      </div>
+      <div class="report-card" data-report="movements">
+        <div class="report-icon">⇄</div>
+        <h3>Mouvements de Stock</h3>
+        <p>Entrées, sorties, transferts sur période sélectionnée</p>
+        <button class="btn btn-sm btn-outline">Générer</button>
+      </div>
+      <div class="report-card" data-report="profit">
+        <div class="report-icon">📈</div>
+        <h3>Profit par Produit</h3>
+        <p>Marge, CA, coût d'achat, coût emballage</p>
+        <button class="btn btn-sm btn-outline">Générer</button>
+      </div>
+      <div class="report-card" data-report="dead-stock">
+        <div class="report-icon">💀</div>
+        <h3>Stock Mort (Dead Stock)</h3>
+        <p>Produits sans vente depuis +60 jours</p>
+        <button class="btn btn-sm btn-outline">Générer</button>
+      </div>
+      <div class="report-card" data-report="returns">
+        <div class="report-icon">↩</div>
+        <h3>Rapport Retours</h3>
+        <p>Taux, motifs, impact financier, par wilaya</p>
+        <button class="btn btn-sm btn-outline">Générer</button>
+      </div>
+      <div class="report-card" data-report="rotation">
+        <div class="report-icon">🔄</div>
+        <h3>Rotation du Stock</h3>
+        <p>Taux de rotation, jours de stock, ABC</p>
+        <button class="btn btn-sm btn-outline">Générer</button>
+      </div>
+      <div class="report-card" data-report="delivery">
+        <div class="report-icon">🚚</div>
+        <h3>Performance Livraison</h3>
+        <p>Taux succès par société, délai, coût</p>
+        <button class="btn btn-sm btn-outline">Générer</button>
+      </div>
+      <div class="report-card" data-report="aging">
+        <div class="report-icon">🕐</div>
+        <h3>Stock Aging</h3>
+        <p>Ancienneté du stock par tranche (0–30j, 30–90j, +90j)</p>
+        <button class="btn btn-sm btn-outline">Générer</button>
+      </div>
+      <div class="report-card" data-report="forecast">
+        <div class="report-icon">🔮</div>
+        <h3>Prévision de Stock</h3>
+        <p>Projection sur 30/60/90 jours basée sur ventes</p>
+        <button class="btn btn-sm btn-outline">Générer</button>
+      </div>
+    </div>
+
+    <!-- Report Preview -->
+    <div class="report-preview" id="reportPreview">
+      <div class="report-preview-header">
+        <h3 id="reportTitle">Sélectionnez un rapport à générer</h3>
+        <button class="btn btn-secondary" id="exportReport" style="display:none">⬇ Exporter</button>
+      </div>
+      <div id="reportContent"></div>
+    </div>
+  </section>
+
+  <!-- USERS -->
+  <section class="section" id="section-users">
+    <div class="section-header">
+      <h1>Utilisateurs & Permissions</h1>
+      <div class="header-actions">
+        <button class="btn btn-primary">+ Ajouter Utilisateur</button>
+      </div>
+    </div>
+
+    <div class="roles-grid">
+      <div class="role-card role-admin">
+        <div class="role-badge">ADMIN</div>
+        <h3>Super Admin</h3>
+        <p>Accès total — toutes boutiques</p>
+        <div class="role-perms">
+          <span class="perm perm-yes">✓ Produits</span>
+          <span class="perm perm-yes">✓ Stock</span>
+          <span class="perm perm-yes">✓ Commandes</span>
+          <span class="perm perm-yes">✓ Achats</span>
+          <span class="perm perm-yes">✓ Utilisateurs</span>
+          <span class="perm perm-yes">✓ Rapports</span>
+          <span class="perm perm-yes">✓ Paramètres</span>
+          <span class="perm perm-yes">✓ Audit</span>
+        </div>
+        <div class="role-count">2 utilisateurs</div>
+      </div>
+      <div class="role-card role-manager">
+        <div class="role-badge">MANAGER</div>
+        <h3>Manager</h3>
+        <p>Gestion opérationnelle boutique</p>
+        <div class="role-perms">
+          <span class="perm perm-yes">✓ Produits</span>
+          <span class="perm perm-yes">✓ Stock</span>
+          <span class="perm perm-yes">✓ Commandes</span>
+          <span class="perm perm-yes">✓ Achats</span>
+          <span class="perm perm-no">✗ Utilisateurs</span>
+          <span class="perm perm-yes">✓ Rapports</span>
+          <span class="perm perm-no">✗ Paramètres</span>
+          <span class="perm perm-no">✗ Audit</span>
+        </div>
+        <div class="role-count">4 utilisateurs</div>
+      </div>
+      <div class="role-card role-stock">
+        <div class="role-badge">STOCK</div>
+        <h3>Stock Manager</h3>
+        <p>Gestion inventaire & mouvements</p>
+        <div class="role-perms">
+          <span class="perm perm-yes">✓ Produits</span>
+          <span class="perm perm-yes">✓ Stock</span>
+          <span class="perm perm-partial">~ Commandes</span>
+          <span class="perm perm-partial">~ Achats</span>
+          <span class="perm perm-no">✗ Utilisateurs</span>
+          <span class="perm perm-partial">~ Rapports</span>
+          <span class="perm perm-no">✗ Paramètres</span>
+          <span class="perm perm-no">✗ Audit</span>
+        </div>
+        <div class="role-count">6 utilisateurs</div>
+      </div>
+      <div class="role-card role-orders">
+        <div class="role-badge">ORDERS</div>
+        <h3>Order Manager</h3>
+        <p>Traitement commandes & retours</p>
+        <div class="role-perms">
+          <span class="perm perm-partial">~ Produits</span>
+          <span class="perm perm-partial">~ Stock</span>
+          <span class="perm perm-yes">✓ Commandes</span>
+          <span class="perm perm-no">✗ Achats</span>
+          <span class="perm perm-no">✗ Utilisateurs</span>
+          <span class="perm perm-partial">~ Rapports</span>
+          <span class="perm perm-no">✗ Paramètres</span>
+          <span class="perm perm-no">✗ Audit</span>
+        </div>
+        <div class="role-count">8 utilisateurs</div>
+      </div>
+      <div class="role-card role-employee">
+        <div class="role-badge">EMP</div>
+        <h3>Employé</h3>
+        <p>Saisie & consultation limitée</p>
+        <div class="role-perms">
+          <span class="perm perm-partial">~ Produits</span>
+          <span class="perm perm-partial">~ Stock</span>
+          <span class="perm perm-partial">~ Commandes</span>
+          <span class="perm perm-no">✗ Achats</span>
+          <span class="perm perm-no">✗ Utilisateurs</span>
+          <span class="perm perm-no">✗ Rapports</span>
+          <span class="perm perm-no">✗ Paramètres</span>
+          <span class="perm perm-no">✗ Audit</span>
+        </div>
+        <div class="role-count">12 utilisateurs</div>
+      </div>
+      <div class="role-card role-readonly">
+        <div class="role-badge">READ</div>
+        <h3>Lecture Seule</h3>
+        <p>Consultation uniquement</p>
+        <div class="role-perms">
+          <span class="perm perm-partial">~ Produits</span>
+          <span class="perm perm-partial">~ Stock</span>
+          <span class="perm perm-no">✗ Commandes</span>
+          <span class="perm perm-no">✗ Achats</span>
+          <span class="perm perm-no">✗ Utilisateurs</span>
+          <span class="perm perm-partial">~ Rapports</span>
+          <span class="perm perm-no">✗ Paramètres</span>
+          <span class="perm perm-no">✗ Audit</span>
+        </div>
+        <div class="role-count">3 utilisateurs</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIT LOGS -->
+  <section class="section" id="section-audit">
+    <div class="section-header">
+      <h1>Audit Logs</h1>
+      <div class="header-actions">
+        <input type="text" class="input-sm" placeholder="Rechercher action, utilisateur...">
+        <select class="select-sm"><option>Toutes actions</option><option>Stock</option><option>Commandes</option><option>Produits</option><option>Utilisateurs</option></select>
+        <button class="btn btn-secondary">⬇ Exporter</button>
+      </div>
+    </div>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Date/Heure</th><th>Utilisateur</th><th>Rôle</th><th>Action</th><th>Module</th><th>Entité</th><th>Avant</th><th>Après</th><th>IP</th></tr>
+        </thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PLACEHOLDER SECTIONS -->
+  <section class="section" id="section-categories">
+    <div class="section-header"><h1>Catégories de Produits</h1><div class="header-actions"><button class="btn btn-primary">+ Catégorie</button></div></div>
+    <div class="placeholder-content"><div class="placeholder-icon">⊞</div><p>Gestion arborescente des catégories avec sous-catégories</p></div>
+  </section>
+  <section class="section" id="section-brands">
+    <div class="section-header"><h1>Marques</h1><div class="header-actions"><button class="btn btn-primary">+ Marque</button></div></div>
+    <div class="placeholder-content"><div class="placeholder-icon">◉</div><p>Gestion des marques et logos associés</p></div>
+  </section>
+  <section class="section" id="section-variants">
+    <div class="section-header"><h1>Variantes</h1><div class="header-actions"><button class="btn btn-primary">+ Attribut</button></div></div>
+    <div class="placeholder-content"><div class="placeholder-icon">⊡</div><p>Taille, Couleur, Matière, etc. — Gestion des attributs de variantes</p></div>
+  </section>
+  <section class="section" id="section-bundles">
+    <div class="section-header"><h1>Bundles / Packs</h1><div class="header-actions"><button class="btn btn-primary">+ Bundle</button></div></div>
+    <div class="placeholder-content"><div class="placeholder-icon">⊟</div><p>Création de packs produits avec gestion automatique du stock composant</p></div>
+  </section>
+  <section class="section" id="section-adjustments">
+    <div class="section-header"><h1>Ajustements de Stock</h1><div class="header-actions"><button class="btn btn-primary">+ Ajustement</button></div></div>
+    <div class="placeholder-content"><div class="placeholder-icon">◎</div><p>Corrections d'inventaire avec motif obligatoire (vol, casse, erreur comptage)</p></div>
+  </section>
+  <section class="section" id="section-warehouses">
+    <div class="section-header"><h1>Entrepôts & Emplacements</h1><div class="header-actions"><button class="btn btn-primary">+ Entrepôt</button></div></div>
+    <div class="placeholder-content"><div class="placeholder-icon">⬡</div><p>Multi-entrepôts avec emplacements A1, B2, etc. — transferts inter-entrepôts</p></div>
+  </section>
+  <section class="section" id="section-packaging">
+    <div class="section-header"><h1>Stock Emballage</h1><div class="header-actions"><button class="btn btn-primary">+ Article</button></div></div>
+    <div class="placeholder-content"><div class="placeholder-icon">□</div><p>Boîtes, sacs, ruban, étiquettes — coût d'emballage par commande</p></div>
+  </section>
+  <section class="section" id="section-suppliers">
+    <div class="section-header"><h1>Fournisseurs</h1><div class="header-actions"><button class="btn btn-primary">+ Fournisseur</button></div></div>
+    <div class="placeholder-content"><div class="placeholder-icon">◑</div><p>Fiches fournisseurs, prix catalogue, lead time, historique commandes</p></div>
+  </section>
+  <section class="section" id="section-analytics">
+    <div class="section-header"><h1>Analytiques Avancées</h1></div>
+    <div class="placeholder-content"><div class="placeholder-icon">▨</div><p>Prévision de stock, détection stock mort, Stock Aging, analyse ABC détaillée</p></div>
+  </section>
+  <section class="section" id="section-settings">
+    <div class="section-header"><h1>Paramètres</h1></div>
+    <div class="placeholder-content"><div class="placeholder-icon">◎</div><p>Configuration SaaS multi-boutiques, devises, unités, intégrations API</p></div>
+  </section>
+
+</main>
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- Add Product Modal -->
+<div class="modal-overlay" id="modalAddProduct">
+  <div class="modal modal-large">
+    <div class="modal-header">
+      <h2>Ajouter un Produit</h2>
+      <button class="modal-close" data-close="modalAddProduct">✕</button>
+    </div>
+    <div class="modal-body modal-tabs">
+      <div class="modal-tab-nav">
+        <button class="mtab active" data-tab="infos">Informations</button>
+        <button class="mtab" data-tab="stock">Stock & Prix</button>
+        <button class="mtab" data-tab="variants">Variantes</button>
+        <button class="mtab" data-tab="shipping">Livraison</button>
+      </div>
+      <div class="modal-tab-content active" id="tab-infos">
+        <div class="form-grid">
+          <div class="form-group form-full"><label>Nom du produit *</label><input type="text" class="form-input" placeholder="Ex: Robe Bohème Été"></div>
+          <div class="form-group"><label>Catégorie *</label><select class="form-input"><option>Vêtements Femme</option><option>Vêtements Homme</option><option>Chaussures</option></select></div>
+          <div class="form-group"><label>Marque</label><select class="form-input"><option>Sans marque</option><option>Zara</option><option>H&M</option></select></div>
+          <div class="form-group"><label>SKU</label><input type="text" class="form-input" placeholder="Auto-généré" readonly></div>
+          <div class="form-group"><label>Code-barres / QR</label><input type="text" class="form-input" placeholder="EAN-13 ou QR Code"></div>
+          <div class="form-group form-full"><label>Description</label><textarea class="form-input" rows="3" placeholder="Description du produit..."></textarea></div>
+        </div>
+      </div>
+      <div class="modal-tab-content" id="tab-stock">
+        <div class="form-grid">
+          <div class="form-group"><label>Stock Initial</label><input type="number" class="form-input" value="0"></div>
+          <div class="form-group"><label>Point de Réappro (Reorder Point)</label><input type="number" class="form-input" value="5"></div>
+          <div class="form-group"><label>Stock Min Alerte</label><input type="number" class="form-input" value="3"></div>
+          <div class="form-group"><label>Entrepôt Principal</label><select class="form-input"><option>Entrepôt Alger</option><option>Entrepôt Oran</option></select></div>
+          <div class="form-group"><label>Prix d'Achat (DA) *</label><input type="number" class="form-input" placeholder="0"></div>
+          <div class="form-group"><label>Prix de Vente (DA) *</label><input type="number" class="form-input" placeholder="0"></div>
+          <div class="form-group"><label>Méthode Valorisation</label><select class="form-input"><option>CUMP</option><option>FIFO</option><option>LIFO</option></select></div>
+          <div class="form-group"><label>Numéro de Série</label><select class="form-input"><option>Non</option><option>Oui</option></select></div>
+          <div class="form-group"><label>Suivi par Lot</label><select class="form-input"><option>Non</option><option>Oui</option></select></div>
+          <div class="form-group"><label>Date d'Expiration</label><select class="form-input"><option>Non applicable</option><option>Oui</option></select></div>
+        </div>
+      </div>
+      <div class="modal-tab-content" id="tab-variants">
+        <p class="tab-hint">Définissez les variantes (Taille, Couleur). Chaque combinaison aura son propre SKU et stock.</p>
+        <div class="variant-builder">
+          <div class="variant-attr">
+            <label>Attribut 1</label>
+            <select class="form-input"><option>Taille</option><option>Couleur</option><option>Matière</option></select>
+            <input type="text" class="form-input" placeholder="Ex: XS, S, M, L, XL" style="margin-top:0.5rem">
+          </div>
+          <div class="variant-attr">
+            <label>Attribut 2</label>
+            <select class="form-input"><option>Couleur</option><option>Taille</option></select>
+            <input type="text" class="form-input" placeholder="Ex: Noir, Blanc, Rouge" style="margin-top:0.5rem">
+          </div>
+        </div>
+        <button class="btn btn-outline" style="margin-top:1rem">+ Ajouter Attribut</button>
+        <button class="btn btn-primary" style="margin-top:1rem">⚡ Générer Variantes</button>
+      </div>
+      <div class="modal-tab-content" id="tab-shipping">
+        <div class="form-grid">
+          <div class="form-group"><label>Poids (kg)</label><input type="number" class="form-input" placeholder="0.5"></div>
+          <div class="form-group"><label>Dimensions (cm) L×l×H</label><input type="text" class="form-input" placeholder="30×20×5"></div>
+          <div class="form-group"><label>Fragile</label><select class="form-input"><option>Non</option><option>Oui</option></select></div>
+          <div class="form-group"><label>Emballage par défaut</label><select class="form-input"><option>Boîte S</option><option>Boîte M</option><option>Sac plastique</option></select></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="modalAddProduct">Annuler</button>
+      <button class="btn btn-secondary">Enregistrer & Continuer</button>
+      <button class="btn btn-primary">✓ Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Adjustment Modal -->
+<div class="modal-overlay" id="modalAdjustment">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Ajustement de Stock</h2>
+      <button class="modal-close" data-close="modalAdjustment">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group form-full"><label>Produit *</label><input type="text" class="form-input" placeholder="Rechercher SKU ou nom..."></div>
+        <div class="form-group"><label>Type d'Ajustement</label><select class="form-input"><option>+ Ajout</option><option>- Retrait</option><option>= Correction inventaire</option></select></div>
+        <div class="form-group"><label>Quantité</label><input type="number" class="form-input" value="1"></div>
+        <div class="form-group"><label>Motif *</label><select class="form-input"><option>Inventaire physique</option><option>Vol / Perte</option><option>Casse / Dommage</option><option>Erreur de comptage</option><option>Don / Offert</option></select></div>
+        <div class="form-group form-full"><label>Note</label><textarea class="form-input" rows="2" placeholder="Détails de l'ajustement..."></textarea></div>
+      </div>
+      <div class="adj-preview">
+        <span>Stock actuel: <strong>38</strong></span>
+        <span>Après ajustement: <strong class="text-green">39</strong></span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" data-close="modalAdjustment">Annuler</button>
+      <button class="btn btn-primary">✓ Confirmer Ajustement</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notifications -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="gestion.js"></script>
+</body>
+</html>
